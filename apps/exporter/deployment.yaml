@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-exporter
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-exporter
+  template:
+    metadata:
+      labels:
+        app: python-exporter
+    spec:
+      containers:
+        - name: python-exporter
+          image: public.ecr.aws/u5u3g3h3/python-exporter:latest
+          ports:
+            - containerPort: 8000
